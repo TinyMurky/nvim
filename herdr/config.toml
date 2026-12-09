@@ -17,6 +17,8 @@ focus_pane_right = ""
 
 # Prefix+j：使用原生動作在下方建立 pane
 split_horizontal = "prefix+j"
+# Prefix+l：使用原生動作在右方建立 pane
+split_vertical = "prefix+l"
 
 # 快速切換 workspace
 previous_workspace = "prefix+left"
@@ -72,27 +74,21 @@ command = "herdr-splits.resize-right"
 # Herdr 原生只能直接建立「右方」或「下方」pane；要做到 tmux
 #  那種左／上分割，需要「先向右／下分割，再 swap 到左／上」。Herdr CLI 文件
 #  (https://herdr.dev/docs/cli-reference/)
+# 使用安裝路徑，避免更新後舊 server 的 HERDR_BIN_PATH 帶有 (deleted)。
 
 # Prefix+h：在左邊建立 pane
 [[keys.command]]
 key = "prefix+h"
 type = "shell"
-command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction right --focus && "$HERDR_BIN_PATH" pane swap --direction left'
+command = '"$HOME/.local/bin/herdr" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction right --focus && "$HOME/.local/bin/herdr" pane swap --direction left'
 description = "split pane left"
 
 # Prefix+k：在上方建立 pane
 [[keys.command]]
 key = "prefix+k"
 type = "shell"
-command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction down --focus && "$HERDR_BIN_PATH" pane swap --direction up'
+command = '"$HOME/.local/bin/herdr" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction down --focus && "$HOME/.local/bin/herdr" pane swap --direction up'
 description = "split pane up"
-
-# Prefix+l：在右邊建立 pane
-[[keys.command]]
-key = "prefix+l"
-type = "shell"
-command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction right --focus'
-description = "split pane right"
 
 [theme]
 name = "nord"
