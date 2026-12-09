@@ -15,6 +15,9 @@ focus_pane_down = ""
 focus_pane_up = ""
 focus_pane_right = ""
 
+# Prefix+j：使用原生動作在下方建立 pane
+split_horizontal = "prefix+j"
+
 # 快速切換 workspace
 previous_workspace = "prefix+left"
 next_workspace = "prefix+right"
@@ -77,13 +80,6 @@ type = "shell"
 command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction right --focus && "$HERDR_BIN_PATH" pane swap --direction left'
 description = "split pane left"
 
-# Prefix+j：在下方建立 pane
-[[keys.command]]
-key = "prefix+j"
-type = "shell"
-command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction down --focus'
-description = "split pane down"
-
 # Prefix+k：在上方建立 pane
 [[keys.command]]
 key = "prefix+k"
@@ -97,3 +93,15 @@ key = "prefix+l"
 type = "shell"
 command = '"$HERDR_BIN_PATH" pane split --pane "$HERDR_ACTIVE_PANE_ID" --direction right --focus'
 description = "split pane right"
+
+[theme]
+name = "nord"
+auto_switch = false
+
+[ui]
+show_agent_labels_on_pane_borders = true
+
+status_indicators = "dots"
+agent_panel_sort = "priority"
+[ui.toast]
+delivery = "herdr"
